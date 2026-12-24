@@ -1,158 +1,206 @@
-import certiquizzler from '@/images/logos/certiquizzler.svg'
-import wehearyou from '@/images/logos/wehearyou.svg'
-import beprotective from '@/images/logos/beprotective.svg'
-import iosapps from '@/images/logos/iosapps.svg'
-import payease from '@/images/logos/payease.svg'
-import portfolioproject from '@/images/logos/portfolioproject.svg'
+import agentsDay from '@/images/art/agents-day.webp'
+import alert from '@/images/art/alert.webp'
+import fish from '@/images/art/card-fish.webp'
+import hear from '@/images/art/card-hear.webp'
+import pay from '@/images/art/card-pay.webp'
+import plate from '@/images/art/card-plate.webp'
+import phonesDay from '@/images/art/phones-day.webp'
+import screen from '@/images/art/screen.webp'
 
-const projects = [
+// The film's colours, one behind each project.
+const pink = '#eba997'
+const butter = '#f7cf82'
+const mint = '#bcc79f'
+const sand = '#efd8bd'
+
+const github = 'https://github.com/DustinTrinh'
+
+export const certiquizzler = {
+  name: 'CertiQuizzler',
+  dates: 'iPhone app, released January 2024',
+  summary:
+    'Practice quizzes for professional certification exams, on the App Store. I designed, built and released it.',
+  points: [
+    'Quizzes download to the phone, so it works with or without a connection. Core Data keeps them there, and Firebase holds the shared content.',
+    'Marks answers right away and saves every past attempt to review later.',
+    'Covers IT, HR, marketing and project management.',
+    'People can send feedback from the app, which helps me improve the questions.',
+    'The first update added PDF export of the correct answers.',
+  ],
+  stack: ['Swift', 'SwiftUI', 'Core Data', 'Firebase'],
+  link: {
+    href: 'https://apps.apple.com/ca/app/certiquizzler/id6474941884',
+    label: 'See it on the App Store',
+  },
+}
+
+export const agents = {
+  name: 'My local AI agents',
+  dates: '2026',
+  summary:
+    'One lead agent and two helpers, set up with Hermes. They run on my own computer with a local language model, so my data stays at home.',
+  helpers: [
+    {
+      name: 'The researcher',
+      text: 'Reads the tech news and briefs me every morning.',
+    },
+    {
+      name: 'The career coach',
+      text: 'Keeps track of my goals and what I should learn next.',
+    },
+  ],
+  stack: ['Hermes', 'Qwen', 'Local language models', 'Prompt Engineering'],
+}
+
+export const website = {
+  name: 'This website',
+  dates: 'First version 2022, rebuilt 2026',
+  summary:
+    'The film on the homepage is drawn live in your browser in 3D. It isn’t a video.',
+  points: [
+    'It rests when you scroll away, and stays still if your device asks for less motion.',
+  ],
+  stack: ['React', 'Next.js', 'three.js', 'Tailwind CSS'],
+}
+
+export const bprotective = {
+  name: 'BProtective',
+  dates: 'Bachelor capstone, team project, 2020 to 2021',
+  summary:
+    'An emergency alert system: an app for the public and a web portal for authorities.',
+  points: [
+    'People mark themselves safe, unsafe or in an emergency, and the app alerts relatives and others nearby.',
+    'Authorities see open emergencies and get a route to each one.',
+  ],
+  stack: ['Python', 'Flask', 'Firebase', 'Swift'],
+}
+
+// The big cards on the homepage, in order. The Projects page starts with them too.
+export const cards = [
   {
-    id: 'certiquizzler',
-    name: 'CertiQuizzler',
-    tagline: 'iOS certification practice app (published Jan 2024).',
-    description:
-      'An iOS app for practicing professional certification exams with offline-first quiz downloads and a feedback loop for continuous content improvement.',
-    link: {
-      href: 'https://apps.apple.com/us/app/certiquizzler/id6474941884',
-      label: 'App Store',
-    },
-    // Placeholder logo until you add a real one
-    logo: certiquizzler,
-    stack: ['Swift', 'SwiftUI 5', 'Core Data', 'Firebase'],
-    details: {
-      why: 'I wanted to ship a real, scalable study product and prove I can design an architecture that supports both online and offline learning.',
-      functionality: [
-        'Practice quizzes across multiple certification domains (IT, HR, Project Management)',
-        'Download quizzes for offline practice using Core Data for local storage',
-        'Feedback system to iteratively improve content quality over time',
-      ],
-      highlights: [
-        'Designed and implemented a robust, scalable app architecture',
-        'Optimized data management to support offline access and smoother UX',
-      ],
-    },
+    ...certiquizzler,
+    line: 'Practice quizzes for professional certification exams, live on the App Store.',
+    role: 'I designed, built and released it.',
+    color: pink,
+    art: phonesDay,
+    alt: 'Three CertiQuizzler screens: practice tests by subject, a marked question, and the score with the right answers',
   },
   {
-    id: 'portfolio-2026',
-    name: 'Portfolio Website',
-    tagline: 'This site, built for speed and clarity.',
-    description:
-      'A modern portfolio built with React and Next.js, designed to be fast, readable, and easy to expand as new projects ship.',
-    link: { href: 'https://dustintrinh.com', label: 'dustintrinh.com' },
-    logo: portfolioproject,
-    stack: ['React', 'Next.js', 'Tailwind CSS'],
-    details: {
-      why: 'I wanted a portfolio that feels like a product: consistent UI patterns, clean code, and a structure that’s easy to evolve over time.',
-      functionality: [
-        'Reusable card + accordion pattern for project storytelling',
-        'Responsive, accessible layout with a consistent typography and spacing system',
-        'A maintainable structure for adding new projects quickly',
-      ],
-      highlights: [
-        'Built to be iteration-friendly so content updates are low friction',
-        'Focused on recruiter-friendly scanning and clear information hierarchy',
-      ],
-    },
+    ...agents,
+    line: 'One lead agent and two helpers that brief me on tech news and keep track of my goals.',
+    role: 'I set them up with Hermes, and they run on my own computer.',
+    color: butter,
+    art: agentsDay,
+    alt: 'A lead agent connected to two helpers, one with the news and one with a list of goals',
+    link: { href: '/courses#ai', label: 'See my AI courses' },
   },
   {
-    id: 'bprotective',
-    name: 'BProtective',
-    tagline: 'Security application (Bachelor Capstone, 2020 to 2021).',
-    description:
-      'A multi-surface security application with a web portal for admins and authorities, and an iOS app for users and authorities to respond to emergencies.',
-    link: {
-      href: 'https://github.com/DustinTrinh/BProtective',
-      label: 'GitHub repo',
-    },
-    logo: beprotective,
-    stack: ['Swift', 'Firebase', 'Flask', 'HTML/CSS/JS'],
-    details: {
-      why: 'I wanted to build an end-to-end product across web and iOS, with real roles, permissions, and data flows.',
-      functionality: [
-        'Admin portal to manage authorities and ban users',
-        'Zone analysis and reporting for safe and unsafe areas',
-        'iOS app where users can set Safe, Unsafe, or Emergency status and notify nearby people and relatives',
-        'Authority workflow to review emergencies and navigate toward signals',
-      ],
-      highlights: [
-        'Built both web and iOS components connected via Firebase',
-        'Implemented role-based workflows for admins, authorities, and normal users',
-      ],
-    },
+    ...bprotective,
+    line: bprotective.summary,
+    role: 'Built with a team for my bachelor’s degree.',
+    color: mint,
+    art: alert,
+    alt: 'A phone asking “Are you OK?” beside a map with a route to someone who needs help',
   },
   {
-    id: 'payease',
-    name: 'Pay@Ease',
-    tagline: 'COVID-19 Business Hackathon project (Jul 2020).',
-    description:
-      'A contactless payment concept supporting multiple platforms (Web and iOS) with QR-code bill generation for fast customer checkout.',
-    link: {
-      href: 'https://github.com/DustinTrinh/COVID_Hackathon',
-      label: 'GitHub',
-    },
-    logo: payease,
-    stack: ['Python', 'Flask', 'REST APIs', 'Bootstrap'],
-    details: {
-      why: 'Built during a hackathon to solve real-world constraints around contactless payments and speed of execution.',
-      functionality: [
-        'Generate bills (company, amount, date) encoded as QR codes',
-        'Customer scans QR code to pay quickly',
-        'Multi-platform implementation across web and iOS',
-      ],
-      highlights: [
-        'Demonstrated rapid prototyping and integration under time constraints',
-        'Designed flows to minimize friction for both businesses and customers',
-      ],
-    },
-  },
-  {
-    id: 'wehearyou',
-    name: 'WeHearYou',
-    tagline: 'Suicide prevention app (Diploma Capstone, 2018).',
-    description:
-      'A multi-platform crisis support application enabling communication through live chat, voice call, and video call.',
-    link: { href: 'https://github.com/DustinTrinh/WeHearYou', label: 'GitHub' },
-    logo: wehearyou,
-    stack: ['Java', 'JSP/Servlets', 'MySQL', 'HTML/CSS/JS'],
-    details: {
-      why: 'I wanted to build a meaningful product with multiple communication modes and learn how to structure a multi-platform system.',
-      functionality: [
-        'Live chat experience for real-time support',
-        'Voice call and video call communication options',
-        'Backed by a MySQL database with Java server-side implementation',
-      ],
-      highlights: [
-        'Built a multi-platform solution spanning web, Android, and iOS',
-        'Practiced designing features around reliability and user needs in sensitive contexts',
-      ],
-    },
-  },
-  {
-    id: 'ios-personal-projects',
-    name: 'iOS Personal Projects',
-    tagline:
-      'Continuous mini projects to sharpen SwiftUI skills (2020 to present).',
-    description:
-      'A growing collection of small iOS apps focused on SwiftUI (iOS 16+), Core Data, and Firebase experiments to strengthen fundamentals through repetition.',
-    link: {
-      href: 'https://github.com/DustinTrinh/iOSDevelopment',
-      label: 'GitHub repo',
-    },
-    logo: iosapps,
-    stack: ['Swift', 'SwiftUI', 'Core Data', 'Firebase'],
-    details: {
-      why: 'I keep a steady pipeline of small builds to learn faster, internalize UI patterns, and explore storage options through hands-on iteration.',
-      functionality: [
-        'Multiple mini projects targeting SwiftUI and modern iOS patterns',
-        'Experiments with persistence (Core Data) and cloud-backed data (Firebase)',
-        'Reusable UI components and patterns across projects',
-      ],
-      highlights: [
-        'Built consistency by shipping small apps continuously',
-        'Improved SwiftUI fluency by practicing core components repeatedly',
-      ],
-    },
+    ...website,
+    line: website.summary,
+    role: 'My own site, rebuilt in 2026.',
+    color: sand,
+    art: screen,
+    alt: 'This website’s opening film playing on a screen',
   },
 ]
 
-export default projects
+export const older = [
+  {
+    name: 'Pay@Ease',
+    dates: 'COVID-19 business hackathon, team project, July 2020',
+    summary:
+      'Contactless payments for businesses. The business makes a bill as a QR code and the customer scans it to pay.',
+    points: [
+      'Works on web and iPhone. A teammate added the iPhone app.',
+      'Manages customers and their bills.',
+    ],
+    stack: ['Python', 'Flask', 'REST APIs', 'Bootstrap'],
+    link: {
+      href: `${github}/COVID_Hackathon`,
+      label: 'See it on GitHub',
+    },
+    color: butter,
+    art: pay,
+    alt: 'A QR code that says “Scan to pay” beside a phone that says “Paid”',
+  },
+  {
+    name: 'Instant License Plate Hunting',
+    dates: '2018 to 2020',
+    summary:
+      'Reads licence plates from camera footage with a plate-reading API, and checks them against a wanted list.',
+    points: [
+      'Staff add, remove and track vehicles, with locations updated live.',
+    ],
+    stack: ['Python', 'Flask', 'REST APIs'],
+    color: pink,
+    art: plate,
+    alt: 'A camera pointed at a car’s licence plate, beside a wanted list with one match',
+  },
+  {
+    name: 'Overfishing checker',
+    dates: 'Fishackathon, May 2018',
+    summary:
+      'A desktop program that checks a catch against fishing rules and says whether it is legal to keep.',
+    points: [
+      'Stores species and regulations in a Postgres database, and saves a PDF report.',
+    ],
+    stack: ['Python', 'Tkinter', 'PostgreSQL'],
+    color: sand,
+    art: fish,
+    alt: 'A fish on a ruler, in front of a board that says “Legal to keep”',
+  },
+  {
+    name: 'WeHearYou',
+    dates: 'Diploma capstone, 2018',
+    summary:
+      'A suicide prevention service that lets people reach help by live chat, voice call or video call.',
+    points: ['Built for privacy: only staff details are stored.'],
+    stack: ['Java', 'JSP', 'MySQL', 'JavaScript'],
+    color: mint,
+    art: hear,
+    alt: 'A phone offering live chat, a voice call or a video call, beside a speech bubble with a heart',
+  },
+]
+
+export const projects = [...cards, ...older]
+
+export const practice = [
+  {
+    name: 'iPhone apps in SwiftUI',
+    dates: '2023',
+    link: `${github}/iOS_Applications_Completion`,
+  },
+  {
+    name: 'My first iPhone apps',
+    dates: '2020 to 2021',
+    link: `${github}/iOSDevelopment`,
+  },
+  {
+    name: 'React food ordering app',
+    dates: '2022',
+    link: `${github}/React_FoodOrderingApp_-FrontEndOnly-`,
+  },
+  {
+    name: 'React expense tracker',
+    dates: '2022',
+    link: `${github}/React_ExpenseTrackerApp_-FrontEndOnly-`,
+  },
+  {
+    name: 'Deep learning studies in Python',
+    dates: '2019',
+    link: `${github}/Deep_Learning`,
+  },
+  {
+    name: 'Data structures and algorithms',
+    dates: '2021 to 2022',
+    link: `${github}/DataStructureAlgorithm_Study`,
+  },
+]

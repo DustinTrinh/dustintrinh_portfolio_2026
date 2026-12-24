@@ -1,39 +1,47 @@
-import Link from 'next/link'
+import Image from 'next/image'
 
-import { ContainerInner, ContainerOuter } from '@/components/Container'
-
-function NavLink({ href, children }) {
-  return (
-    <Link
-      href={href}
-      className="transition hover:text-red-500 dark:hover:text-red-400"
-    >
-      {children}
-    </Link>
-  )
-}
+import { site } from '@/data/site'
+import art from '@/images/art/mail.webp'
 
 export function Footer() {
+  const links = [
+    ['Call', site.phone.href, site.phone.label],
+    ['LinkedIn', site.linkedin, 'dustin-trinh'],
+    ['GitHub', site.github, 'DustinTrinh'],
+    ['Resume', site.resume, 'PDF, 1 page'],
+  ]
   return (
-    <footer className="mt-32 flex-none">
-      <ContainerOuter>
-        <div className="border-t border-zinc-100 pt-10 pb-16 dark:border-zinc-700/40">
-          <ContainerInner>
-            <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
-              <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
-                <NavLink href="/about">About</NavLink>
-                <NavLink href="/projects">Projects</NavLink>
-                <NavLink href="/workexperience">Experience</NavLink>
-                <NavLink href="/education">Education</NavLink>
-              </div>
-              <p className="text-sm text-zinc-400 dark:text-zinc-500">
-                &copy; {new Date().getFullYear()} Dustin Trinh. All rights
-                reserved.
-              </p>
-            </div>
-          </ContainerInner>
+    <footer id="contact" className="band bg-night text-cream">
+      <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <h2 className="title">Say hello</h2>
+          <a
+            className="link mt-6 inline-flex min-h-11 items-center text-[clamp(1.25rem,2.6vw,2rem)] break-words"
+            href={`mailto:${site.email}`}
+          >
+            {site.email}
+          </a>
+          <ul className="mt-8 grid grid-cols-2 gap-x-10 gap-y-4">
+            {links.map(([name, href, label]) => (
+              <li key={name}>
+                <span className="block text-base text-pink">{name}</span>
+                <a
+                  className="link inline-flex min-h-11 items-center text-lg"
+                  href={href}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-      </ContainerOuter>
+        <Image
+          src={art}
+          alt=""
+          sizes="(min-width: 1024px) 32rem, 90vw"
+          className="w-full max-w-72 md:max-w-md lg:max-w-none"
+        />
+      </div>
     </footer>
   )
 }

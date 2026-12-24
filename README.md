@@ -1,42 +1,16 @@
-# Spotlight
+# dustintrinh.com
 
-Spotlight is a [Tailwind Plus](https://tailwindcss.com/plus) site template built using [Tailwind CSS](https://tailwindcss.com) and [Next.js](https://nextjs.org).
-
-## Getting started
-
-To get started with this template, first install the npm dependencies:
+My portfolio, built with Next.js, Tailwind CSS and three.js, and hosted on Vercel.
 
 ```bash
 npm install
-```
-
-Next, create a `.env.local` file in the root of your project and set the `NEXT_PUBLIC_SITE_URL` variable to your site's public URL:
-
-```
-NEXT_PUBLIC_SITE_URL=https://example.com
-```
-
-Next, run the development server:
-
-```bash
 npm run dev
 ```
 
-Finally, open [http://localhost:3000](http://localhost:3000) in your browser to view the website.
+- Page text lives in `src/data`.
+- The homepage is `src/app/page.jsx`. Projects and Courses have pages of their own beside it.
+- The film at the top is in `src/components/film`. `plan.js` holds its running order, in seconds.
+- The 3D pictures in `src/images/art` are stills made from the film's own models. The newer ones are rendered by `style-options/creative-director/source`.
+- The resume is written in `resume/resume.html` and exported to `public/NguyenTrinh_Resume.pdf`.
 
-## Customizing
-
-You can start editing this template by modifying the files in the `/src` folder. The site will auto-update as you edit these files.
-
-## License
-
-This site template is a commercial product and is licensed under the [Tailwind Plus license](https://tailwindcss.com/plus/license).
-
-## Learn more
-
-To learn more about the technologies used in this site template, see the following resources:
-
-- [Tailwind CSS](https://tailwindcss.com/docs) - the official Tailwind CSS documentation
-- [Next.js](https://nextjs.org/docs) - the official Next.js documentation
-- [Headless UI](https://headlessui.dev) - the official Headless UI documentation
-- [MDX](https://mdxjs.com) - the MDX documentation
+The site started from the Tailwind Plus Spotlight template (see `LICENSE.md`).

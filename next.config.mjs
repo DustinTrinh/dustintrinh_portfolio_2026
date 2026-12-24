@@ -1,19 +1,23 @@
-import nextMDX from '@next/mdx'
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
-  outputFileTracingIncludes: {
-    '/articles/*': ['./src/app/articles/**/*.mdx'],
+  // Links to pages the old site had now open the matching section.
+  async redirects() {
+    return [
+      ['/about', '/#about'],
+      ['/workexperience', '/#experience'],
+      ['/experience', '/#experience'],
+      ['/education', '/#education'],
+      ['/articles', '/#experience'],
+      ['/articles/:slug*', '/#experience'],
+      ['/uses', '/#skills'],
+      ['/thank-you', '/#contact'],
+      ['/feed.xml', '/'],
+    ].map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: false,
+    }))
   },
 }
 
-const withMDX = nextMDX({
-  extension: /\.mdx?$/,
-  options: {
-    remarkPlugins: ['remark-gfm'],
-    rehypePlugins: ['@mapbox/rehype-prism'],
-  },
-})
-
-export default withMDX(nextConfig)
+export default nextConfig

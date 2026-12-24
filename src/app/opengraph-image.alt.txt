@@ -1,0 +1,1 @@
+Dustin Trinh, Senior Software Developer. A small 3D town showing an iOS app, an online shop, an ETL pipeline and AI agents.

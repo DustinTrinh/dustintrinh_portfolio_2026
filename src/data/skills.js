@@ -1,0 +1,48 @@
+export const skills = [
+  {
+    label: 'At CIBC today',
+    items: [
+      'Python',
+      'SQL',
+      'PL/SQL',
+      'Bash',
+      'Linux',
+      'Informatica',
+      'AutoSys',
+      'SQL Developer',
+      'Copilot',
+    ],
+  },
+  {
+    label: 'In my own projects',
+    items: [
+      'AI Agents Orchestration',
+      'Prompt Engineering',
+      'System Design',
+      'Swift',
+      'SwiftUI',
+      'Core Data',
+      'Firebase',
+      'Supabase',
+      'React',
+      'Next.js',
+      'JavaScript',
+      'Git',
+      'Hermes agents',
+      'Local language models',
+    ],
+  },
+  {
+    label: 'From earlier jobs and study',
+    items: [
+      'Java',
+      'Spring Boot',
+      'REST APIs',
+      'Flask',
+      'MySQL',
+      'Microsoft Azure (AZ‑900)',
+      'Databricks (coursework)',
+      'Delta Lake (coursework)',
+    ],
+  },
+]

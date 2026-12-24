@@ -1,0 +1,612 @@
+/* The work timeline. Upright on phones and tablets, flat on wide screens. */
+.timeline {
+  position: relative;
+  margin-top: 2.5rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  bottom: 1.375rem;
+  left: 0.875rem;
+  width: 4px;
+  border-radius: 2px;
+  background: #43201b40;
+}
+.timeline .truck {
+  display: none;
+}
+.stop {
+  position: relative;
+  font-weight: inherit;
+  letter-spacing: 0;
+}
+.stop > * {
+  display: grid;
+  grid-template-columns: 2rem auto 1fr;
+  align-items: center;
+  column-gap: 0.875rem;
+  width: 100%;
+  min-height: 4.25rem;
+  text-align: left;
+}
+.stop .dot {
+  order: -1;
+  position: relative;
+  justify-self: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 4px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-sand);
+  transition:
+    background-color 0.2s,
+    scale 0.2s;
+}
+.stop > :hover .dot {
+  background: var(--color-pink);
+}
+.stop [aria-expanded='true'] .dot {
+  background: var(--color-rose);
+  scale: 1.25;
+}
+.stop .year {
+  min-width: 3.75rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.stop .what {
+  line-height: 1.3;
+}
+.stop .what b {
+  display: block;
+  font-weight: 700;
+}
+.stop .what span {
+  color: var(--color-soft);
+}
+.stop > :hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+/* The current job has no end yet: its road keeps moving. */
+.current {
+  position: relative;
+}
+.current::before,
+.road {
+  position: absolute;
+  border-radius: 3px;
+}
+.current::before {
+  content: '';
+  top: 2rem;
+  bottom: 1.375rem;
+  left: 0.8125rem;
+  width: 6px;
+  background:
+    repeating-linear-gradient(var(--color-cream) 0 8px, #fff0 8px 20px) 50% 0 /
+      2px 20px repeat-y,
+    var(--color-rose);
+}
+.road,
+.present {
+  display: none;
+}
+.until {
+  position: relative;
+  padding-left: 2.875rem;
+  font-size: 1.5rem;
+  line-height: 2.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.until::before,
+.present::after {
+  content: '';
+  position: absolute;
+  top: 0.625rem;
+  left: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 4px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-butter);
+}
+.job {
+  display: none;
+  gap: 1.5rem;
+  padding: 0.75rem 0 2.25rem 2.875rem;
+}
+.job[data-open] {
+  display: grid;
+}
+.point {
+  position: relative;
+  max-width: 36rem;
+  padding-left: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.point::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--color-rose);
+}
+.more {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .timeline {
+    --truck: 7rem;
+    display: grid;
+    grid-template: auto auto / 1fr 1fr 1fr 2.1fr;
+    margin-top: 5.5rem;
+  }
+  .timeline::before {
+    top: 4.25rem;
+    right: calc((100vw - 100%) / -2);
+    bottom: auto;
+    left: calc((100vw - 100%) / -2);
+    width: auto;
+    height: 6px;
+  }
+  .timeline .truck {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: calc(4.25rem + 2px - var(--truck) * 0.537);
+    left: 0;
+    width: var(--truck);
+    aspect-ratio: 296 / 188;
+    background-size: 600% 600%;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .current {
+    display: contents;
+  }
+  .current::before,
+  .until {
+    display: none;
+  }
+  .road {
+    display: block;
+    top: 4.25rem;
+    right: calc((100vw - 100% * 5.1 / 2.1) / -2);
+    left: 1.5rem;
+    height: 6px;
+    background:
+      repeating-linear-gradient(
+          90deg,
+          var(--color-cream) 0 12px,
+          #fff0 12px 30px
+        )
+        0 50% / 30px 2px repeat-x,
+      var(--color-rose);
+  }
+  .present {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 1.75rem;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .present::after {
+    top: 3.6875rem;
+    right: 0;
+    left: auto;
+  }
+  .stop {
+    grid-area: 1 / var(--column);
+  }
+  .stop > * {
+    grid-template: 3.375rem 1.875rem auto / 1fr;
+    align-items: start;
+    row-gap: 0;
+    padding-right: 1.25rem;
+  }
+  .stop .dot {
+    order: 0;
+    position: relative;
+    align-self: center;
+    justify-self: start;
+  }
+  .stop .year {
+    justify-self: start;
+    min-width: 0;
+    font-size: 1.75rem;
+  }
+  .stop .what {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+  }
+  /* All jobs share one space, so the page keeps its height as you click. */
+  .job {
+    display: grid;
+    visibility: hidden;
+    grid-area: 2 / 1 / 3 / -1;
+    grid-template-columns: 6fr 7fr;
+    align-items: start;
+    gap: 3.5rem;
+    padding: 4rem 0 0;
+  }
+  .more {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .job[data-open] {
+    visibility: visible;
+  }
+}
+
+/* The big project cards. */
+.cards {
+  --edge: max(5vw, 1.5rem, (100vw - 76rem) / 2);
+  --card: min(100vw - 2 * var(--edge) - 1.5rem, 30rem);
+  position: relative;
+  padding-top: 2rem;
+}
+.track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+  /* Room on the right, so the last card can slide all the way across too. */
+  padding-inline: var(--edge) calc(100vw - var(--edge) - var(--card));
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+.card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: var(--card);
+  padding: 1.5rem;
+  border-radius: 1.75rem;
+  scroll-snap-align: start;
+  color: var(--color-ink);
+}
+.card-art {
+  order: -1;
+  width: 100%;
+  height: 14rem;
+  object-fit: contain;
+}
+.card :focus-visible {
+  outline-color: var(--color-ink);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 1.25rem;
+  padding-inline: var(--edge);
+}
+.controls > :last-child {
+  margin-left: auto;
+}
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+.names button {
+  min-height: 2.75rem;
+  border-bottom: 3px solid transparent;
+  font-weight: 700;
+  color: var(--color-pink);
+}
+.names button:hover {
+  color: var(--color-cream);
+}
+.names [aria-current] {
+  border-color: var(--color-cream);
+  color: var(--color-cream);
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--color-cream);
+  color: var(--color-night);
+}
+.arrow:hover {
+  background: var(--color-pink);
+}
+.arrow:disabled {
+  background: #fff7ee26;
+  color: #fff7ee80;
+  cursor: default;
+}
+.arrow.back svg {
+  rotate: 180deg;
+}
+
+/* The Projects page: two wide cards, then pairs. */
+.projects {
+  display: grid;
+  gap: 1rem;
+}
+.project {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.75rem;
+  padding: 1.5rem;
+  border-radius: 1.75rem;
+  color: var(--color-ink);
+}
+.project > div {
+  flex: 1;
+}
+.card .points ::marker,
+.project .points ::marker {
+  color: currentColor;
+}
+.project :focus-visible {
+  outline-color: var(--color-ink);
+}
+@media (min-width: 48rem) {
+  .projects {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+  }
+  .project {
+    gap: 2.25rem;
+    padding: 2.5rem;
+    border-radius: 2.25rem;
+  }
+  .project .card-art {
+    height: 20rem;
+  }
+  .project.big {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 64rem) {
+  .project.big {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 3.5rem;
+  }
+  .project.big .card-art {
+    order: 0;
+    height: 28rem;
+  }
+  .project.big:nth-child(2) {
+    grid-template-columns: 6fr 5fr;
+  }
+  .project.big:nth-child(2) .card-art {
+    order: -1;
+  }
+}
+
+/* Skills as toy blocks. Each cube is one face, with a top and a side drawn onto it. */
+.piles {
+  display: grid;
+  gap: 3.5rem;
+  margin-top: 5rem;
+}
+.pile {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+}
+.pile h3 {
+  order: 1;
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+}
+.pile > ul {
+  --size: min(100cqw / 3.4, 8rem);
+  --deep: calc(var(--size) * 0.24);
+  position: relative;
+  width: calc(var(--size) * 3.4);
+}
+.pile > ul::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--size) * 0.3);
+  width: calc(var(--size) * 3.1);
+  height: calc(var(--deep) * 1.4);
+  background: #43201b24;
+  transform: skewX(-45deg);
+  transform-origin: 0 100%;
+}
+.pile > ul > li {
+  position: relative;
+}
+.pile > ul > li:nth-last-child(even) {
+  left: calc(var(--size) * 0.07);
+}
+.row {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--size) * 0.03);
+  width: calc(var(--size) * 3.06);
+}
+.toy {
+  width: var(--size);
+  height: var(--size);
+}
+.cube {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: calc(var(--size) * 0.05) solid #fff6ea;
+  border-radius: 3px;
+  background: var(--color);
+  font-size: calc(var(--size) * var(--text));
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+  transform-origin: 50% 100%;
+  cursor: default;
+}
+.cube > span {
+  max-width: 96%;
+}
+.cube small {
+  display: block;
+  font-size: calc(var(--size) * 0.112);
+  letter-spacing: 0;
+}
+.cube::before,
+.cube::after {
+  content: '';
+  position: absolute;
+  border: calc(var(--size) * 0.045) solid;
+}
+.cube::before {
+  bottom: calc(100% + var(--size) * 0.05 - 1px);
+  left: calc(var(--size) * -0.05);
+  width: var(--size);
+  height: var(--deep);
+  border-color: #fffaf3;
+  background: color-mix(in srgb, var(--color), #fff6ea 32%);
+  transform: skewX(-45deg);
+  transform-origin: 0 100%;
+}
+.cube::after {
+  top: calc(var(--size) * -0.05);
+  left: calc(100% + var(--size) * 0.05 - 1px);
+  width: var(--deep);
+  height: var(--size);
+  border-color: #dfc6b4;
+  background: color-mix(in srgb, var(--color), #43201b 24%);
+  transform: skewY(-45deg);
+  transform-origin: 0 0;
+}
+@media (min-width: 64rem) {
+  .piles {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .cards {
+    --card: calc(100vw - 2 * var(--edge) - 6rem);
+    padding-top: 3rem;
+  }
+  .track {
+    gap: 1.75rem;
+  }
+  .card {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: 3rem;
+    min-height: 34rem;
+    padding: 3rem 3rem 3rem 3.5rem;
+    border-radius: 2.25rem;
+  }
+  .card-art {
+    order: 0;
+    height: 28rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  .timeline {
+    --truck: 9.25rem;
+    grid-template-columns: 1fr 1fr 1fr 1.7fr;
+  }
+  .stop .year,
+  .present {
+    font-size: 2.25rem;
+  }
+  .road {
+    right: calc((100vw - 100% * 4.7 / 1.7) / -2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .job[data-open] > * {
+    animation: job-in 0.35s ease-out;
+  }
+  .road {
+    animation: road 0.9s linear infinite;
+  }
+  .current::before {
+    animation: road-down 0.9s linear infinite;
+  }
+  .present::after,
+  .until::before {
+    animation: pulse 1.8s ease-out infinite;
+  }
+  .card-art {
+    transition: translate 0.35s ease-out;
+  }
+  .card:hover .card-art,
+  .project:hover .card-art {
+    translate: 0 -0.625rem;
+  }
+  @keyframes road {
+    to {
+      background-position:
+        30px 50%,
+        0 0;
+    }
+  }
+  @keyframes road-down {
+    to {
+      background-position:
+        50% 20px,
+        0 0;
+    }
+  }
+  @keyframes pulse {
+    from {
+      box-shadow: 0 0 0 0 #cf6b56b3;
+    }
+    70%,
+    to {
+      box-shadow: 0 0 0 1rem #cf6b5600;
+    }
+  }
+  @keyframes job-in {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stop .dot {
+    transition: none;
+  }
+}

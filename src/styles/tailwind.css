@@ -1,36 +1,177 @@
-@import 'tailwindcss';
-@import './prism.css' layer(components);
+/* Only the site itself, not the old mockups in style-options. */
+@import 'tailwindcss' source('..');
 
-@plugin '@tailwindcss/typography';
-@config '../../typography.js';
+/* The same colours as the film at the top of the page. */
+@theme inline {
+  --color-sand: #efd8bd;
+  --color-cream: #fff7ee;
+  --color-shell: #f8e4d5;
+  --color-pink: #eba997;
+  --color-butter: #f7cf82;
+  --color-rose: #cf6b56;
+  --color-brick: #a43f2b;
+  --color-ink: #43201b;
+  --color-soft: #714437;
+  --color-night: #2f1511;
+  --font-sans: var(--font-rethink), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-spline), ui-monospace, monospace;
+}
 
-@custom-variant dark (&:where(.dark, .dark *));
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    background: var(--color-cream);
+  }
 
-@theme {
-  --text-xs: 0.8125rem;
-  --text-xs--line-height: 1.5rem;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.5rem;
-  --text-base: 1rem;
-  --text-base--line-height: 1.75rem;
-  --text-lg: 1.125rem;
-  --text-lg--line-height: 1.75rem;
-  --text-xl: 1.25rem;
-  --text-xl--line-height: 2rem;
-  --text-2xl: 1.5rem;
-  --text-2xl--line-height: 2rem;
-  --text-3xl: 1.875rem;
-  --text-3xl--line-height: 2.25rem;
-  --text-4xl: 2rem;
-  --text-4xl--line-height: 2.5rem;
-  --text-5xl: 3rem;
-  --text-5xl--line-height: 3.5rem;
-  --text-6xl: 3.75rem;
-  --text-6xl--line-height: 1;
-  --text-7xl: 4.5rem;
-  --text-7xl--line-height: 1;
-  --text-8xl: 6rem;
-  --text-8xl--line-height: 1;
-  --text-9xl: 8rem;
-  --text-9xl--line-height: 1;
+  body {
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-weight: 500;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .band {
+    padding-block: clamp(4rem, 8vw, 7.5rem);
+  }
+
+  .band,
+  .wide {
+    padding-inline: max(5vw, 1.5rem, (100vw - 76rem) / 2);
+  }
+
+  .night-fade {
+    background: linear-gradient(180deg, #2f151100 70%, #2f1511);
+  }
+
+  @media (min-width: 48rem) {
+    .night-fade {
+      background:
+        linear-gradient(90deg, #2f1511f2 44%, #2f151199 62%, #2f151100 84%),
+        linear-gradient(180deg, #2f151100 66%, #2f1511);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .night-fade {
+      background:
+        linear-gradient(90deg, #2f1511f2 18%, #2f1511b0 36%, #2f151100 56%),
+        linear-gradient(180deg, #2f151100 66%, #2f1511);
+    }
+  }
+
+  /* A page's first band leaves room for the bar at the top. */
+  .band.under-bar {
+    padding-block: 8.5rem 3.5rem;
+  }
+
+  .title {
+    font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .link {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 4px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1.25rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .button:hover {
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  .button.solid {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+
+  .button.solid:hover {
+    background: var(--color-brick);
+    border-color: var(--color-brick);
+  }
+
+  /* On the dark half. */
+  .button.lit {
+    border-color: var(--color-butter);
+    background: var(--color-butter);
+    color: var(--color-night);
+  }
+
+  .button.lit:hover {
+    border-color: var(--color-cream);
+    background: var(--color-cream);
+  }
+
+  .bg-night :focus-visible,
+  .bg-ink :focus-visible,
+  .dark:focus-visible {
+    outline-color: var(--color-butter);
+  }
+
+  .points {
+    list-style: disc;
+    padding-left: 1.2rem;
+  }
+
+  .points li + li {
+    margin-top: 0.45rem;
+  }
+
+  .points ::marker {
+    color: var(--color-rose);
+  }
 }

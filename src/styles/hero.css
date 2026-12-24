@@ -1,0 +1,373 @@
+/* The film. Positions follow the 3D scene, which keeps its action to the right of the name. */
+#hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--color-sand);
+}
+#hero canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+/* Shown if the device can't draw 3D. */
+#hero.no-film {
+  background: url('../images/art/town.webp') 70% center / cover;
+}
+#hero.no-film #rail {
+  display: none;
+}
+#hero.playing canvas {
+  animation: film-in 0.5s ease-out;
+}
+@keyframes film-in {
+  from {
+    opacity: 0;
+  }
+}
+#shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #efd8bd 31%,
+    #efd8bdf0 34%,
+    #efd8bdb8 38%,
+    #efd8bd5c 42.5%,
+    #efd8bd1a 46.5%,
+    #efd8bd00 50%
+  );
+}
+#hero .copy {
+  position: absolute;
+  left: clamp(24px, 5vw, 80px);
+  top: 47%;
+  transform: translateY(-50%);
+  width: min(560px, 36vw);
+}
+#hero h1 {
+  white-space: nowrap;
+  width: fit-content;
+  font-size: clamp(40px, 5.7vw, 96px);
+  line-height: 0.93;
+  letter-spacing: -0.035em;
+}
+#hero .role {
+  margin-top: 20px;
+  font-size: clamp(20px, 1.9vw, 30px);
+  line-height: 1.2;
+  font-weight: 700;
+}
+/* The way into each half of the page. */
+#hero .doors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 26px;
+}
+#hero .doors a {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 18px;
+  border-radius: 16px;
+  background: var(--color-cream);
+  font-size: 17px;
+  line-height: 1.35;
+}
+#hero .doors .dark {
+  background: var(--color-night);
+  color: var(--color-shell);
+}
+#hero .doors span {
+  text-wrap: balance;
+}
+#hero .doors b {
+  margin-bottom: 6px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+#hero .doors .dark b {
+  color: var(--color-butter);
+}
+#hero .doors u {
+  margin-top: auto;
+  padding-top: 10px;
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+#hero .doors a:hover u {
+  text-decoration-thickness: 4px;
+}
+#hero .resume {
+  margin-top: 14px;
+}
+/* The film's labels fade out before they reach the boxes beside the name. */
+#tags {
+  --edge: min(41vw, 640px);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    90deg,
+    #0000 var(--edge),
+    #000 calc(var(--edge) + 2.5vw)
+  );
+}
+#tags .tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+#tags .off {
+  opacity: 0;
+}
+#tags span {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font: 500 14px/1 var(--font-mono);
+  padding: 10px 13px;
+  border-radius: 9px;
+}
+#tags span::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 16px;
+  margin-left: -1px;
+  background: var(--color-ink);
+}
+#tags .name span {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font: 700 15px/1 var(--font-sans);
+}
+#tags .name span::after {
+  background: var(--color-cream);
+}
+#rail {
+  position: absolute;
+  left: clamp(24px, 5vw, 80px);
+  right: clamp(24px, 5vw, 80px);
+  bottom: 24px;
+  background: var(--color-cream);
+  border-radius: 16px;
+  padding: 16px 20px 15px;
+  pointer-events: none;
+}
+#steps {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 2.3fr 1fr 1fr;
+  gap: 14px;
+}
+#steps i {
+  display: block;
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #f2dacb;
+  overflow: hidden;
+}
+#steps b {
+  display: block;
+  height: 100%;
+  background: var(--color-rose);
+  transform: scaleX(0);
+  transform-origin: left;
+  border-radius: 3px;
+}
+#steps span {
+  display: block;
+  margin-top: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #8a5d4e;
+  line-height: 1.2;
+}
+#steps .on span {
+  color: var(--color-ink);
+  font-weight: 800;
+}
+#steps .bars {
+  display: flex;
+  gap: 5px;
+}
+#steps .parts {
+  display: flex;
+  gap: 5px;
+  margin-top: 3px;
+}
+#steps em {
+  flex: 1;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #8a5d4e;
+}
+#steps em.on {
+  color: var(--color-brick);
+  font-weight: 800;
+}
+#line {
+  margin-top: 9px;
+  min-height: 1.3em;
+  font: 500 15px/1.3 var(--font-mono);
+  color: var(--color-brick);
+}
+#hero .now {
+  display: none;
+}
+
+/* Small laptops: narrower boxes, and a shorter stack above the steps. */
+@media (max-width: 1100px) {
+  #hero .doors a {
+    padding: 14px 14px 16px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 900px) {
+  #hero .doors a {
+    font-size: 15px;
+  }
+}
+@media (max-height: 720px) {
+  #hero .copy {
+    top: 46%;
+  }
+  #hero h1 {
+    font-size: clamp(40px, 4.8vw, 72px);
+  }
+  #hero .role {
+    margin-top: 12px;
+  }
+  #hero .doors {
+    margin-top: 16px;
+  }
+  #hero .doors a {
+    padding-block: 12px 14px;
+  }
+  #hero .doors u {
+    padding-top: 6px;
+  }
+  #hero .resume {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 759px), (max-aspect-ratio: 17/20) {
+  #hero {
+    min-height: 680px;
+  }
+  #shade {
+    background: linear-gradient(
+      180deg,
+      #efd8bd 330px,
+      #efd8bde6 352px,
+      #efd8bd7a 392px,
+      #efd8bd1f 424px,
+      #efd8bd00 448px
+    );
+  }
+  #hero .copy {
+    left: 24px;
+    right: 24px;
+    top: 92px;
+    transform: none;
+    width: auto;
+  }
+  #hero h1 {
+    font-size: clamp(44px, 13.4vw, 84px);
+  }
+  #hero .role {
+    margin-top: 12px;
+    font-size: clamp(20px, 5.6vw, 28px);
+  }
+  #hero .doors {
+    gap: 8px;
+    margin-top: 14px;
+  }
+  #hero .doors a {
+    padding: 12px 13px 13px;
+    font-size: 15.5px;
+    line-height: 1.3;
+  }
+  #hero .doors b {
+    margin-bottom: 3px;
+    font-size: 18px;
+  }
+  #hero .doors u {
+    padding-top: 6px;
+  }
+  /* The bar above already has it. */
+  #hero .resume {
+    display: none;
+  }
+  #rail {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 14px 16px;
+  }
+  #steps {
+    gap: 5px;
+    grid-template-columns: 1fr 1fr 2.6fr 1fr 1fr;
+  }
+  #steps span,
+  #steps .parts {
+    display: none;
+  }
+  #steps .bars {
+    gap: 3px;
+  }
+  #tags {
+    mask-image: linear-gradient(#0000 345px, #000 385px);
+  }
+  #tags .name span {
+    font-size: 13.5px;
+    padding: 8px 10px;
+  }
+  #hero .now {
+    display: block;
+    min-height: 1.2em;
+    margin-top: 10px;
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  #hero .now b {
+    font-weight: inherit;
+  }
+  #sub {
+    color: var(--color-brick);
+    margin-left: 8px;
+  }
+  #line {
+    margin-top: 4px;
+    font-size: min(13.5px, 3.8vw);
+    white-space: nowrap;
+  }
+}
+
+/* Upright tablets: line up with the bar at the top. */
+@media (min-width: 760px) and (max-aspect-ratio: 17/20) {
+  #hero .copy,
+  #rail {
+    left: 5vw;
+    right: 5vw;
+  }
+  #hero .copy {
+    top: 104px;
+  }
+}
