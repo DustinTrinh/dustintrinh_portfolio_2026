@@ -1,7 +1,7 @@
 import { CourseList } from '@/components/CourseList'
 import { PageTop } from '@/components/PageTop'
 import courses from '@/data/courses'
-import art from '@/images/art/grad.webp'
+import art from '@/images/art/study.webp'
 
 export const metadata = {
   title: 'Courses',
@@ -12,7 +12,8 @@ export default function CoursesPage() {
   return (
     <main id="main">
       <PageTop title="Courses" art={art}>
-        {courses.length} so far, in Python, data, Databricks, AI and Java.
+        My own study: {courses.length} online courses so far, in Python, data,
+        Databricks, AI and Java.
       </PageTop>
       <CourseList />
     </main>

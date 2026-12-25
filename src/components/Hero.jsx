@@ -22,8 +22,10 @@ export function Hero() {
 
   return (
     <section id="hero" ref={hero}>
-      <div id="shade" />
-      <div id="tags" aria-hidden="true" />
+      <div id="stage" aria-hidden="true">
+        <div id="shade" />
+        <div id="tags" />
+      </div>
       <div className="copy">
         <h1>{site.name}</h1>
         <p className="role">{site.role}</p>

@@ -1,61 +1,173 @@
-/* The work timeline. Upright on phones and tablets, flat on wide screens. */
-.timeline {
-  position: relative;
-  margin-top: 2.5rem;
+/* The work timeline, as a climb. Everything on the mountain is placed in the units of trail.js,
+   and --u is how big one of them is. */
+html:has(.timeline) {
+  /* The timeline keeps the page steady itself, the same way in every browser. */
+  overflow-anchor: none;
 }
-.timeline::before {
+.run {
+  margin-top: 1rem;
+}
+.timeline {
+  --u: calc(100vw / 390);
+  --side: max(5vw, 1.5rem);
+  position: relative;
+}
+.mountain {
+  position: relative;
+  z-index: 2;
+  height: calc(244 * var(--u));
+  /* Room for the balloons above the peaks. */
+  border-top: calc(14 * var(--u)) solid var(--color-sand);
+  margin-inline: calc(var(--side) * -1);
+  background: linear-gradient(var(--color-sand) 86%, #efd8bd00);
+}
+.mountain > * {
+  position: absolute;
+}
+.mountain .range,
+.trail {
+  top: calc(-6 * var(--u));
+  left: 0;
+  width: calc(390 * var(--u));
+  max-width: none;
+  height: auto;
+}
+.mountain .for-wide {
+  display: none;
+}
+.trail {
+  --from: 0;
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0 5.5;
+  translate: 0 calc(4 * var(--u));
+}
+.trail.ahead {
+  opacity: 0.3;
+}
+.trail.walked {
+  /* Only as far as the hiker. */
+  clip-path: inset(0 calc(100% - (var(--at, 0) - var(--from)) * var(--u)) 0 0);
+}
+.hiker {
+  --tall: calc(50 * var(--u));
+  top: calc(var(--down, 0) * var(--u) - var(--tall) * 0.945);
+  left: calc(var(--at, 0) * var(--u) - var(--tall) / 2);
+  width: var(--tall);
+  height: var(--tall);
+  background-size: 400% 400%;
+  opacity: 0;
+  pointer-events: none;
+}
+/* A balloon with the year, on a thin string tied to the top of the peak. */
+.mark,
+.stop .year {
+  --size: calc(40 * var(--u));
+  --string: calc(19 * var(--u));
+  --air: var(--color-cream);
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: calc(var(--size) * 1.12);
+  border-radius: 50% 50% 50% 50% / 46% 46% 54% 54%;
+  background:
+    radial-gradient(ellipse 16% 11% at 29% 20%, #fffc 40%, #fff0 100%),
+    radial-gradient(
+      circle at 36% 30%,
+      #43201b00 45%,
+      color-mix(in srgb, var(--air), #43201b 26%) 105%
+    ),
+    var(--air);
+  color: var(--color-ink);
+  font-size: calc(13.5 * var(--u));
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+/* The knot. */
+.mark::before,
+.stop .year::before {
   content: '';
   position: absolute;
-  top: 1rem;
-  bottom: 1.375rem;
-  left: 0.875rem;
-  width: 4px;
-  border-radius: 2px;
-  background: #43201b40;
+  top: calc(100% - 1px);
+  left: 50%;
+  width: calc(var(--size) * 0.13);
+  height: calc(var(--size) * 0.08);
+  background: color-mix(in srgb, var(--air), #43201b 26%);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  translate: -50%;
 }
-.timeline .truck {
-  display: none;
+.mark {
+  top: calc(var(--phone-y) * var(--u) - var(--size) * 1.12 - var(--string));
+  left: calc(var(--phone-x) * var(--u) - var(--size) / 2);
+  transform-origin: 50% calc(100% + var(--string));
+  cursor: pointer;
+}
+.mark::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  height: calc(var(--string) + 1px);
+  background: var(--color-ink);
+}
+.mark[data-open],
+.stop [aria-expanded='true'] .year {
+  --air: var(--color-brick);
+  color: var(--color-cream);
+}
+/* The job of today: a bigger balloon, for "2026 – Present". */
+.mark[data-current],
+.stop .year[data-current] {
+  line-height: 1.05;
+  text-align: center;
+}
+.mark[data-current] {
+  --size: calc(50 * var(--u));
+  font-size: calc(11.5 * var(--u));
+}
+.mark[data-current]:not([data-open]),
+.stop [aria-expanded='false'] .year[data-current] {
+  --air: var(--color-butter);
 }
 .stop {
   position: relative;
   font-weight: inherit;
   letter-spacing: 0;
+  scroll-margin-top: calc(244 * var(--u) - 0.75rem);
 }
 .stop > * {
   display: grid;
-  grid-template-columns: 2rem auto 1fr;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  column-gap: 0.875rem;
+  column-gap: 1rem;
   width: 100%;
-  min-height: 4.25rem;
+  min-height: 5rem;
   text-align: left;
 }
-.stop .dot {
-  order: -1;
-  position: relative;
-  justify-self: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 4px solid var(--color-ink);
-  border-radius: 50%;
-  background: var(--color-sand);
-  transition:
-    background-color 0.2s,
-    scale 0.2s;
-}
-.stop > :hover .dot {
-  background: var(--color-pink);
-}
-.stop [aria-expanded='true'] .dot {
-  background: var(--color-rose);
-  scale: 1.25;
-}
 .stop .year {
-  min-width: 3.75rem;
-  font-size: 1.5rem;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  --size: 3.5rem;
+  position: relative;
+  margin-bottom: 0.25rem;
+  font-size: 1.0625rem;
+}
+.stop .year[data-current] {
+  font-size: 0.75rem;
+}
+.stop > :focus-visible {
+  outline: none;
+}
+.stop > :focus-visible .what {
+  border-radius: 0.5rem;
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+.stop > [aria-expanded='false']:hover .year {
+  --air: var(--color-pink);
 }
 .stop .what {
   line-height: 1.3;
@@ -72,61 +184,21 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
-/* The current job has no end yet: its road keeps moving. */
-.current {
-  position: relative;
-}
-.current::before,
-.road {
-  position: absolute;
-  border-radius: 3px;
-}
-.current::before {
-  content: '';
-  top: 2rem;
-  bottom: 1.375rem;
-  left: 0.8125rem;
-  width: 6px;
-  background:
-    repeating-linear-gradient(var(--color-cream) 0 8px, #fff0 8px 20px) 50% 0 /
-      2px 20px repeat-y,
-    var(--color-rose);
-}
-.road,
-.present {
-  display: none;
-}
-.until {
-  position: relative;
-  padding-left: 2.875rem;
-  font-size: 1.5rem;
-  line-height: 2.75rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-.until::before,
-.present::after {
-  content: '';
-  position: absolute;
-  top: 0.625rem;
-  left: 0.25rem;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 4px solid var(--color-ink);
-  border-radius: 50%;
-  background: var(--color-butter);
-}
 .job {
   display: none;
   gap: 1.5rem;
-  padding: 0.75rem 0 2.25rem 2.875rem;
+  padding: 0.75rem 0 2.25rem;
 }
-.job[data-open] {
+.job[data-open],
+.job[data-closing] {
   display: grid;
+}
+.job-art {
+  order: -1;
 }
 .point {
   position: relative;
-  max-width: 36rem;
+  max-width: 42rem;
   padding-left: 1.5rem;
   font-size: 1.125rem;
   line-height: 1.4;
@@ -145,103 +217,181 @@
   display: none;
 }
 
-@media (min-width: 64rem) {
-  .timeline {
-    --truck: 7rem;
-    display: grid;
-    grid-template: auto auto / 1fr 1fr 1fr 2.1fr;
-    margin-top: 5.5rem;
+/* On a phone or tablet held upright, the mountain stays in view above the job you are reading. */
+@media (max-width: 63.99rem) and (min-height: 44rem) and (orientation: portrait) {
+  .mountain {
+    position: sticky;
+    top: 4.75rem;
+    transition: top 0.3s ease-out;
   }
-  .timeline::before {
-    top: 4.25rem;
-    right: calc((100vw - 100%) / -2);
-    bottom: auto;
-    left: calc((100vw - 100%) / -2);
-    width: auto;
-    height: 6px;
+  /* The menu bar has slid away, so the mountain takes its place. */
+  body:has(> .bar[data-away]) .mountain {
+    top: 0.5rem;
   }
-  .timeline .truck {
-    display: block;
+  /* Hides what has already scrolled past, up to the top of the window. */
+  .mountain::before {
+    content: '';
     position: absolute;
-    z-index: 1;
-    top: calc(4.25rem + 2px - var(--truck) * 0.537);
-    left: 0;
-    width: var(--truck);
-    aspect-ratio: 296 / 188;
-    background-size: 600% 600%;
-    opacity: 0;
-    pointer-events: none;
+    inset: auto 0 100%;
+    height: 5rem;
+    background: var(--color-sand);
   }
-  .current {
-    display: contents;
+  #experience > .title,
+  #experience > .title + p {
+    position: relative;
+    z-index: 3;
   }
-  .current::before,
-  .until {
+}
+
+@media (min-width: 48rem) {
+  .timeline {
+    --u: calc(min(76rem, 90vw) / 1216);
+  }
+  .mountain {
+    height: calc(590 * var(--u) + 1.75rem);
+    border-top-width: 1.75rem;
+  }
+  .mountain .for-phone {
     display: none;
   }
-  .road {
+  .mountain .for-wide {
     display: block;
-    top: 4.25rem;
-    right: calc((100vw - 100% * 5.1 / 2.1) / -2);
-    left: 1.5rem;
-    height: 6px;
-    background:
-      repeating-linear-gradient(
-          90deg,
-          var(--color-cream) 0 12px,
-          #fff0 12px 30px
-        )
-        0 50% / 30px 2px repeat-x,
-      var(--color-rose);
   }
-  .present {
-    display: block;
-    position: absolute;
-    top: 0;
-    right: 0;
-    font-size: 1.75rem;
-    line-height: 1;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+  .mountain .range,
+  .trail {
+    top: calc(-300 * var(--u));
+    left: calc(var(--side) - 692 * var(--u));
+    width: calc(2892 * var(--u));
   }
-  .present::after {
-    top: 3.6875rem;
-    right: 0;
-    left: auto;
+  .trail {
+    --from: -692;
+    /* Fades at both ends, like the mountain. */
+    mask-image: linear-gradient(90deg, #0000, #000 9% 90%, #0000);
+    stroke-width: 4;
+    stroke-dasharray: 0 12;
+    translate: 0 calc(9 * var(--u));
+  }
+  .hiker {
+    --tall: calc(112 * var(--u));
+    left: calc(var(--side) + var(--at, 0) * var(--u) - var(--tall) / 2);
+  }
+  .mark,
+  .stop .year {
+    --size: calc(78 * var(--u));
+    --string: calc(46 * var(--u));
+    font-size: calc(24 * var(--u));
+  }
+  .mark {
+    top: calc(var(--y) * var(--u) - var(--size) * 1.12 - var(--string));
+    left: calc(var(--side) + var(--x) * var(--u) - var(--size) / 2);
+  }
+  .mark[data-current] {
+    --size: calc(98 * var(--u));
+    font-size: calc(21 * var(--u));
   }
   .stop {
-    grid-area: 1 / var(--column);
-  }
-  .stop > * {
-    grid-template: 3.375rem 1.875rem auto / 1fr;
-    align-items: start;
-    row-gap: 0;
-    padding-right: 1.25rem;
-  }
-  .stop .dot {
-    order: 0;
-    position: relative;
-    align-self: center;
-    justify-self: start;
+    scroll-margin-top: calc(590 * var(--u) + 1rem);
   }
   .stop .year {
-    justify-self: start;
-    min-width: 0;
-    font-size: 1.75rem;
+    --size: 4.25rem;
+    font-size: 1.25rem;
+  }
+  .stop .year[data-current] {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  /* The mountain takes the space to the right of the title. */
+  .run {
+    margin-top: -6.5rem;
+  }
+  .timeline {
+    /* Smaller in a short window, so the job below still fits. In a tall one there is height to
+       spare: the mountain moves down a little and the balloons get slightly longer strings. */
+    --u: calc(
+      min(76rem, 90vw, max(51rem, (100vh - var(--text)) * 2.54)) / 1216
+    );
+    --text: 31rem;
+    --spare: clamp(0rem, 100vh - 58rem, 24rem);
+    --sky: calc(max(94 * var(--u), 5.5rem) + var(--spare) * 0.25);
+    --side: 0rem;
+    display: grid;
+  }
+  .mountain {
+    z-index: 0;
+    grid-area: 1 / 1;
+    margin-top: var(--sky);
+    border: 0;
+    background: none;
+  }
+  .mountain .mark {
+    display: none;
+  }
+  /* The balloon, a small board with the title, and the string down to the peak. */
+  .stop {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--sky) + var(--y) * var(--u));
+    left: calc(var(--x) * var(--u));
+    width: max-content;
+    max-width: max(280 * var(--u), 13rem);
+    translate: -50% -100%;
+  }
+  .stop > * {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: calc(12 * var(--u));
+    min-height: 0;
+    padding-bottom: calc(70 * var(--u) + var(--spare) * 0.12);
+    text-align: center;
+    transform-origin: 50% 100%;
+  }
+  .stop > ::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: calc(80 * var(--u));
+    bottom: 0;
+    left: calc(50% - 0.5px);
+    width: 1px;
+    background: var(--color-ink);
+  }
+  .stop .year {
+    --size: calc(78 * var(--u));
+    margin: 0;
+    font-size: calc(24 * var(--u));
+  }
+  .stop .year[data-current] {
+    --size: calc(98 * var(--u));
+    font-size: calc(21 * var(--u));
   }
   .stop .what {
-    margin-top: 0.75rem;
-    font-size: 1.125rem;
+    padding: 0.3125rem 0.625rem 0.375rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 0.5rem;
+    background: var(--color-cream);
+    font-size: clamp(0.8125rem, 15.5 * var(--u), 0.96875rem);
+    line-height: 1.25;
   }
-  /* All jobs share one space, so the page keeps its height as you click. */
+  /* All jobs share one space, so the page keeps its height as you click. The mountain climbs to
+     the right, so the text fits under its high side and the picture under the low one. */
   .job {
     display: grid;
     visibility: hidden;
-    grid-area: 2 / 1 / 3 / -1;
-    grid-template-columns: 6fr 7fr;
+    position: relative;
+    grid-area: 1 / 1;
+    grid-template-columns: 5fr 6.5fr;
     align-items: start;
-    gap: 3.5rem;
-    padding: 4rem 0 0;
+    gap: 3rem;
+    padding: calc(var(--sky) + 370 * var(--u)) 0 0;
+    pointer-events: none;
+  }
+  .job > * {
+    pointer-events: auto;
+  }
+  .job-art {
+    margin-top: calc(138 * var(--u));
   }
   .more {
     display: grid;
@@ -252,6 +402,91 @@
   }
   .job[data-open] {
     visibility: visible;
+  }
+}
+
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .job {
+    grid-template-columns: 4fr 7fr;
+    gap: 2rem;
+  }
+}
+
+/* The first time through, the mountain holds still while the hiker visits every job. */
+@media (min-width: 64rem) and (min-height: 45rem) and (prefers-reduced-motion: no-preference) {
+  .run[data-touring] .timeline {
+    position: sticky;
+    top: 5.875rem;
+  }
+  .run[data-touring]::after {
+    content: '';
+    display: block;
+    height: 170vh;
+  }
+}
+@media (min-width: 64rem) and (max-height: 66rem) {
+  .job-title {
+    font-size: 2rem;
+  }
+  .job-title + p {
+    margin-top: 0.625rem;
+  }
+  .point {
+    font-size: 1.0625rem;
+  }
+  .job ul {
+    gap: 0.625rem;
+    margin-top: 1rem;
+  }
+  .job-art {
+    max-width: 29rem;
+  }
+}
+
+/* Say hello: a 3D envelope and two logos, each one a way to get in touch. */
+.hello {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  max-width: 26rem;
+}
+.hello a {
+  flex: 1;
+}
+.hello a:first-child {
+  flex: 1.25;
+}
+.hello img {
+  width: 100%;
+}
+@media (min-width: 64rem) {
+  .hello {
+    position: relative;
+    display: block;
+    max-width: none;
+    aspect-ratio: 1.15;
+  }
+  .hello a {
+    position: absolute;
+  }
+  .hello .mail {
+    top: 34%;
+    left: 0;
+    width: 56%;
+    rotate: -7deg;
+  }
+  .hello .linkedin {
+    top: 0;
+    left: 48%;
+    width: 36%;
+    rotate: 6deg;
+  }
+  .hello .github {
+    top: 50%;
+    left: 63%;
+    width: 36%;
+    rotate: -4deg;
   }
 }
 
@@ -408,112 +643,183 @@
   }
 }
 
-/* Skills as toy blocks. Each cube is one face, with a top and a side drawn onto it. */
+/* Skills as toy bricks. Each one is a face, with a top and a side drawn onto it.
+   Every size follows --text, which follows the width of the window. */
+#skills {
+  --floor: 3rem;
+  overflow-x: clip;
+  padding-bottom: var(--floor);
+  background: linear-gradient(
+      #0000 calc(100% - var(--floor) - 1.75rem),
+      #dd9583 0
+    )
+    var(--color-pink);
+}
 .piles {
+  container-type: inline-size;
   display: grid;
-  gap: 3.5rem;
-  margin-top: 5rem;
+  gap: 2rem;
+  margin-top: 1.75rem;
 }
 .pile {
-  display: flex;
-  flex-direction: column;
-  container-type: inline-size;
+  --text: min(1.1875rem, 4.9cqw);
+  --high: calc(var(--text) * 3.18);
+  --deep: calc(var(--text) * 0.88);
+  --label: calc(var(--deep) + 1rem);
+  padding-right: calc(var(--text) * 1.55);
 }
 .pile h3 {
-  order: 1;
-  margin-top: 1.5rem;
+  margin-bottom: var(--label);
   font-size: 1.25rem;
+  line-height: 1.2;
 }
 .pile > ul {
-  --size: min(100cqw / 3.4, 8rem);
-  --deep: calc(var(--size) * 0.24);
   position: relative;
-  width: calc(var(--size) * 3.4);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 5px;
+  font-size: var(--text);
 }
 .pile > ul::before {
   content: '';
   position: absolute;
   bottom: 0;
-  left: calc(var(--size) * 0.3);
-  width: calc(var(--size) * 3.1);
-  height: calc(var(--deep) * 1.4);
-  background: #43201b24;
+  left: 1rem;
+  right: calc(var(--deep) * -1.1);
+  height: calc(var(--deep) * 1.7);
+  background: #43201b2e;
   transform: skewX(-45deg);
   transform-origin: 0 100%;
 }
-.pile > ul > li {
-  position: relative;
-}
-.pile > ul > li:nth-last-child(even) {
-  left: calc(var(--size) * 0.07);
-}
-.row {
-  display: flex;
-  justify-content: center;
-  gap: calc(var(--size) * 0.03);
-  width: calc(var(--size) * 3.06);
-}
 .toy {
-  width: var(--size);
-  height: var(--size);
+  position: relative;
+  left: calc(var(--step) * 0.35em);
+  z-index: var(--layer);
+  flex: 1 0 auto;
+  display: flex;
+  height: var(--high);
+}
+.turn {
+  display: none;
+  flex-basis: 100%;
 }
 .cube {
+  --edge: 0.22em;
   position: relative;
+  flex: 1;
   display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  border: calc(var(--size) * 0.05) solid #fff6ea;
-  border-radius: 3px;
+  place-content: center;
+  justify-items: center;
+  padding-inline: 0.4em;
+  border: var(--edge) solid #fff6ea;
+  border-radius: 4px;
   background: var(--color);
-  font-size: calc(var(--size) * var(--text));
-  line-height: 1.15;
+  line-height: 1.12;
   font-weight: 700;
   letter-spacing: -0.02em;
   text-align: center;
+  white-space: nowrap;
   transform-origin: 50% 100%;
   cursor: default;
 }
-.cube > span {
-  max-width: 96%;
-}
 .cube small {
-  display: block;
-  font-size: calc(var(--size) * 0.112);
-  letter-spacing: 0;
+  margin-top: 0.15em;
+  font-size: 0.77em;
+  font-weight: 600;
 }
 .cube::before,
 .cube::after {
   content: '';
   position: absolute;
-  border: calc(var(--size) * 0.045) solid;
+  border: calc(var(--edge) * 0.9) solid;
 }
 .cube::before {
-  bottom: calc(100% + var(--size) * 0.05 - 1px);
-  left: calc(var(--size) * -0.05);
-  width: var(--size);
+  bottom: calc(100% + var(--edge) - 1px);
+  left: calc(var(--edge) * -1);
+  right: calc(var(--edge) * -1);
   height: var(--deep);
   border-color: #fffaf3;
-  background: color-mix(in srgb, var(--color), #fff6ea 32%);
+  background: color-mix(in srgb, var(--color), #fff6ea 36%);
   transform: skewX(-45deg);
   transform-origin: 0 100%;
 }
 .cube::after {
-  top: calc(var(--size) * -0.05);
-  left: calc(100% + var(--size) * 0.05 - 1px);
+  top: calc(var(--edge) * -1);
+  bottom: calc(var(--edge) * -1);
+  left: calc(100% + var(--edge) - 1px);
   width: var(--deep);
-  height: var(--size);
-  border-color: #dfc6b4;
-  background: color-mix(in srgb, var(--color), #43201b 24%);
+  border-color: #e0c5b2;
+  background: color-mix(in srgb, var(--color), #43201b 26%);
   transform: skewY(-45deg);
   transform-origin: 0 0;
 }
-@media (min-width: 64rem) {
+@media (max-width: 44.99rem) {
+  .toy {
+    --layer: var(--phone);
+    --step: var(--phone-step);
+  }
+  .turn.phone {
+    display: block;
+  }
+}
+/* The long names in the top row go on two lines. */
+@media (max-width: 63.99rem) {
+  .cube {
+    padding-inline: 0.3em;
+  }
+  .pile:nth-child(2) .toy:nth-child(-n + 4) .cube > span {
+    width: min-content;
+    white-space: normal;
+  }
+}
+/* Tablets: the two short stacks on the left, as tall together as the long one. */
+@media (min-width: 45rem) and (max-width: 63.99rem) {
   .piles {
-    grid-template-columns: repeat(3, 1fr);
-    align-items: end;
-    gap: 2.5rem;
-    margin-top: 2.5rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 4%;
+  }
+  .pile {
+    --text: min(1.1875rem, 2.35cqw);
+  }
+  .pile:nth-child(2) {
+    --rest: calc(1.5rem + var(--label) + 2rem);
+    grid-area: 1 / 2 / span 2;
+  }
+  .pile:nth-child(2) .toy {
+    height: calc((var(--high) * 6 + var(--rest)) / 7);
+  }
+  .toy {
+    --layer: var(--tablet);
+    --step: var(--tablet-step);
+  }
+  .turn.tablet {
+    display: block;
+  }
+}
+@media (min-width: 64rem) {
+  #skills {
+    --floor: 5.5rem;
+  }
+  .piles {
+    grid-template-columns: 16.75fr 33.25fr 17.25fr;
+    gap: 2.75%;
+    margin-top: 3.5rem;
+  }
+  .pile {
+    --text: min(1.125rem, 1.48cqw);
+    --high: calc(var(--text) * 3.78);
+    --deep: calc(var(--text) * 1.11);
+  }
+  .pile h3 {
+    font-size: min(1.375rem, 1.9cqw);
+    white-space: nowrap;
+  }
+  .toy {
+    --layer: var(--desk);
+    --step: var(--desk-step);
+  }
+  .turn.desk {
+    display: block;
   }
 }
 
@@ -540,63 +846,47 @@
   }
 }
 
-@media (min-width: 80rem) {
-  .timeline {
-    --truck: 9.25rem;
-    grid-template-columns: 1fr 1fr 1fr 1.7fr;
-  }
-  .stop .year,
-  .present {
-    font-size: 2.25rem;
-  }
-  .road {
-    right: calc((100vw - 100% * 4.7 / 1.7) / -2);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .job[data-open] > * {
     animation: job-in 0.35s ease-out;
   }
-  .road {
-    animation: road 0.9s linear infinite;
+  /* Floating lightly: each balloon sways around the peak it is tied to. */
+  .mark {
+    animation: sway 5s ease-in-out infinite alternate;
   }
-  .current::before {
-    animation: road-down 0.9s linear infinite;
+  .mark:nth-child(odd) {
+    animation-duration: 6.2s;
+    animation-delay: -3s;
   }
-  .present::after,
-  .until::before {
-    animation: pulse 1.8s ease-out infinite;
+  @keyframes sway {
+    from {
+      transform: rotate(-1.4deg);
+    }
+    to {
+      transform: rotate(1.4deg);
+    }
   }
   .card-art {
     transition: translate 0.35s ease-out;
   }
+  .hello a:hover img {
+    animation: wobble 0.7s ease-in-out;
+  }
+  @keyframes wobble {
+    20% {
+      rotate: -8deg;
+      translate: 0 -0.5rem;
+    }
+    45% {
+      rotate: 6deg;
+    }
+    70% {
+      rotate: -3deg;
+    }
+  }
   .card:hover .card-art,
   .project:hover .card-art {
     translate: 0 -0.625rem;
-  }
-  @keyframes road {
-    to {
-      background-position:
-        30px 50%,
-        0 0;
-    }
-  }
-  @keyframes road-down {
-    to {
-      background-position:
-        50% 20px,
-        0 0;
-    }
-  }
-  @keyframes pulse {
-    from {
-      box-shadow: 0 0 0 0 #cf6b56b3;
-    }
-    70%,
-    to {
-      box-shadow: 0 0 0 1rem #cf6b5600;
-    }
   }
   @keyframes job-in {
     from {
@@ -606,7 +896,19 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stop .dot {
+  .mountain {
     transition: none;
+  }
+}
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .stop > * {
+    animation: sway 5s ease-in-out infinite alternate;
+  }
+  .stop:nth-of-type(odd) > * {
+    animation-duration: 6.2s;
+    animation-delay: -3s;
+  }
+  .stop > :hover {
+    animation-play-state: paused;
   }
 }

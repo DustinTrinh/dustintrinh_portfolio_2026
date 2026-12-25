@@ -1,86 +1,94 @@
 'use client'
 
-const COLORS = [
-  '#f2bf6b',
-  '#df8670',
-  '#b9c48f',
-  '#eda37c',
-  '#f3dfcb',
-  '#d6a294',
-]
-const ACROSS = 3
-
-/** Toy blocks, three to a row, with the odd ones on top. They wiggle when touched. */
-export function SkillPile({ label, items, shift }) {
-  const top = items.length % ACROSS
-  const rows = top ? [items.slice(0, top)] : []
-  for (let i = top; i < items.length; i += ACROSS)
-    rows.push(items.slice(i, i + ACROSS))
+/** Toy bricks, each as wide as its word, stacked in rows. They wiggle when touched.
+    `rows` says how many bricks go in each row, on a phone, a tablet and a computer. */
+export function SkillPile({ label, items, rows, shades }) {
+  const phone = place(rows.phone)
+  const tablet = place(rows.tablet ?? rows.phone)
+  const desk = place(rows.desk)
 
   function wiggle(event) {
-    const block = event.target.closest('.toy')
-    if (!block || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const row = block.parentElement
-    rock(block, 1, 0)
-    // Its neighbours and the blocks resting on it feel it too.
-    rock(block.previousElementSibling, -0.35, 70)
-    rock(block.nextElementSibling, 0.35, 70)
-    const above = row.previousElementSibling?.children
-    if (above) rock(above[[...row.children].indexOf(block)], 0.5, 110)
+    const brick = event.target.closest('.toy')
+    if (!brick || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    rock(brick, 1, 0)
+    // Its neighbours and the bricks resting on it feel it too.
+    for (const other of brick.parentElement.querySelectorAll('.toy')) {
+      const side = other.offsetLeft - brick.offsetLeft
+      if (other.offsetTop === brick.offsetTop) {
+        const next =
+          side > 0
+            ? side - brick.offsetWidth < 12
+            : -side - other.offsetWidth < 12
+        if (side && next) rock(other, Math.sign(side) * 0.35, 70)
+      } else if (
+        Math.abs(other.offsetTop + other.offsetHeight - brick.offsetTop) < 3 &&
+        side < brick.offsetWidth * 0.75 &&
+        side + other.offsetWidth > brick.offsetWidth * 0.25
+      )
+        rock(other, 0.5, 110)
+    }
   }
 
   return (
     <div className="pile">
       <h3>{label}</h3>
       <ul onPointerOver={wiggle} onPointerDown={wiggle}>
-        {rows.map((row, r) => (
-          <li key={row[0]} style={{ zIndex: rows.length - r }}>
-            <ul className="row">
-              {row.map((skill, i) => {
-                const [name, note] = skill.split(' (')
-                const widest = Math.max(...name.split(' ').map(width))
-                return (
-                  <li
-                    key={skill}
-                    className="toy"
-                    style={{
-                      '--text': Math.min(0.2, 0.82 / widest).toFixed(3),
-                      '--color':
-                        COLORS[(shift + r * 2 + i + (r % 2)) % COLORS.length],
-                    }}
-                  >
-                    <span className="cube">
-                      <span>
-                        {name}
-                        {note && <small> ({note}</small>}
-                      </span>
-                    </span>
-                  </li>
-                )
-              })}
-            </ul>
-          </li>
-        ))}
+        {items.flatMap((skill, i) => {
+          const [name, note] = skill.split(' (')
+          const ends = [
+            phone[i].last && 'phone',
+            tablet[i].last && 'tablet',
+            desk[i].last && 'desk',
+          ].filter(Boolean)
+          return [
+            <li
+              key={skill}
+              className="toy"
+              style={{
+                '--phone': phone[i].layer,
+                '--phone-step': phone[i].step,
+                '--tablet': tablet[i].layer,
+                '--tablet-step': tablet[i].step,
+                '--desk': desk[i].layer,
+                '--desk-step': desk[i].step,
+                '--color': shades[(desk[i].row * 2 + desk[i].col) % 3],
+              }}
+            >
+              <span className="cube">
+                <span>{name}</span>
+                {note && <small> ({note}</small>}
+              </span>
+            </li>,
+            ends.length > 0 && i < items.length - 1 && (
+              <li
+                key={`${skill} ends a row`}
+                className={`turn ${ends.join(' ')}`}
+                aria-hidden="true"
+              />
+            ),
+          ]
+        })}
       </ul>
     </div>
   )
 }
 
-// Roughly how wide a word is, so each one can be as big as its block allows.
-function width(word) {
-  let ems = 0
-  for (const letter of word)
-    ems += /[ijlrtf./]/.test(letter)
-      ? 0.35
-      : /[A-Zmw]/.test(letter)
-        ? 0.7
-        : 0.56
-  return ems
+// Where each brick goes. It is drawn over the bricks below it and to its left.
+function place(rows) {
+  return rows.flatMap((count, row) =>
+    Array.from({ length: count }, (_, col) => ({
+      row,
+      col,
+      last: col === count - 1,
+      layer: (rows.length - row) * 10 + col,
+      step: (rows.length - row) % 2 ? 0 : 1,
+    })),
+  )
 }
 
-function rock(block, size, delay) {
-  const cube = block?.firstElementChild
-  if (!cube || cube.getAnimations().length) return
+function rock(brick, size, delay) {
+  const cube = brick.firstElementChild
+  if (cube.getAnimations().length) return
   const lean = (turn, lift = 0) => ({
     rotate: `${turn * size}deg`,
     translate: `0 ${lift * Math.abs(size)}px`,
@@ -89,11 +97,11 @@ function rock(block, size, delay) {
   cube.animate(
     [
       lean(0),
-      lean(-9, -9),
-      lean(8, -6),
-      lean(-6, -3),
-      lean(4),
-      lean(-2),
+      lean(-7, -9),
+      lean(6, -6),
+      lean(-4, -3),
+      lean(3),
+      lean(-1.5),
       lean(0),
     ],
     { duration: 760, delay },

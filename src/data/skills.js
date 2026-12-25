@@ -1,6 +1,10 @@
+// `rows` is how many bricks go in each row, from the top. Each list has to add up to the
+// number of skills. A tablet uses the phone rows unless it has its own.
 export const skills = [
   {
     label: 'At CIBC today',
+    shades: ['#f2bf6b', '#f7d596', '#eba94f'],
+    rows: { phone: [3, 3, 3], desk: [2, 3, 2, 2] },
     items: [
       'Python',
       'SQL',
@@ -15,6 +19,12 @@ export const skills = [
   },
   {
     label: 'In my own projects',
+    shades: ['#b9c48f', '#d2dab3', '#a3b178'],
+    rows: {
+      phone: [3, 3, 3, 3, 2],
+      tablet: [2, 2, 2, 2, 2, 2, 2],
+      desk: [3, 4, 4, 3],
+    },
     items: [
       'AI Agents Orchestration',
       'Prompt Engineering',
@@ -34,6 +44,8 @@ export const skills = [
   },
   {
     label: 'From earlier jobs and study',
+    shades: ['#f6e6d4', '#ecd2bb', '#e3c3aa'],
+    rows: { phone: [3, 3, 2], desk: [2, 2, 2, 2] },
     items: [
       'Java',
       'Spring Boot',

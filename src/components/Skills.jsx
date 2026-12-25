@@ -3,12 +3,12 @@ import { skills } from '@/data/skills'
 
 export function Skills() {
   return (
-    <section id="skills" className="band overflow-x-clip bg-pink">
+    <section id="skills" className="band">
       <h2 className="title">Skills</h2>
       <p className="mt-4 text-lg">Python is the language I reach for first.</p>
       <div className="piles">
-        {skills.map((group, i) => (
-          <SkillPile key={group.label} {...group} shift={i * 2} />
+        {skills.map((group) => (
+          <SkillPile key={group.label} {...group} />
         ))}
       </div>
     </section>

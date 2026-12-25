@@ -6,6 +6,7 @@ import { cast } from './cast.js'
 /** Draws the film inside `hero` until `signal` aborts. */
 export async function mountFilm(hero, signal) {
   const $ = (s) => hero.querySelector(s),
+    stage = $('#stage'),
     still = matchMedia('(prefers-reduced-motion: reduce)').matches,
     tall = matchMedia('(max-width: 759px), (max-aspect-ratio: 17/20)')
   await Promise.race([
@@ -25,8 +26,7 @@ export async function mountFilm(hero, signal) {
   r.shadowMap.enabled = true
   r.shadowMap.type = THREE.PCFSoftShadowMap
   r.localClippingEnabled = true
-  r.domElement.setAttribute('aria-hidden', 'true')
-  hero.prepend(r.domElement)
+  stage.prepend(r.domElement)
   signal.addEventListener('abort', () => {
     r.setAnimationLoop(null)
     sized.disconnect()
@@ -86,9 +86,9 @@ export async function mountFilm(hero, signal) {
     P = 0.6
   const size = (q) => {
     const a = W / H
-    if (q === 'wide') return tall.matches ? 100 : Math.max(68, 136 / a)
+    if (q === 'wide') return tall.matches ? 84 / a : Math.max(68, 136 / a)
     return tall.matches
-      ? Math.max(q * 1.15, (q * 0.86) / a)
+      ? (q * 1.12) / Math.min(a, 1.4)
       : Math.max(q, (q * 1.5) / a)
   }
   // Bottom bar: five steps, the third one split into the four agents.
@@ -127,7 +127,7 @@ export async function mountFilm(hero, signal) {
     cam.far = D + 260
     cam.lookAt(x, y, z)
     tall.matches
-      ? cam.setViewOffset(W, H, 0, -0.1 * H, W, H)
+      ? cam.clearViewOffset()
       : cam.setViewOffset(W, H, -0.17 * W, 0.03 * H, W, H)
     cam.updateMatrixWorld()
     scene.fog.near = D + sz * 0.5 + 12
@@ -170,10 +170,12 @@ export async function mountFilm(hero, signal) {
         half = q.text.length * 4.3 + 22,
         ok =
           q.text &&
-          px > (tall.matches ? half : W * 0.36 + half * 0.5) &&
-          px < W - half &&
-          py > (tall.matches ? H * 0.36 : 96) &&
-          py < H - 160
+          (tall.matches
+            ? px > half && px < W - half && py > 44 && py < H
+            : px > W * 0.36 + half * 0.5 &&
+              px < W - half &&
+              py > 96 &&
+              py < H - 160)
       tag.classList.toggle('off', !ok)
       if (ok) {
         if (tag.firstChild.textContent !== q.text)
@@ -184,9 +186,12 @@ export async function mountFilm(hero, signal) {
     r.render(scene, cam)
   }
   function fit() {
-    W = hero.clientWidth
-    H = hero.clientHeight
-    r.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt(5e6 / (W * H))))
+    W = stage.clientWidth
+    H = stage.clientHeight
+    const sharpest = tall.matches ? 3 : 2
+    r.setPixelRatio(
+      Math.min(devicePixelRatio, sharpest, Math.sqrt(5e6 / (W * H))),
+    )
     r.setSize(W, H)
     cam.aspect = W / H
     draw()
@@ -204,7 +209,7 @@ export async function mountFilm(hero, signal) {
     shown = new IntersectionObserver((e) => {
       seen = e[0].isIntersecting
     })
-  sized.observe(hero)
+  sized.observe(stage)
   shown.observe(hero)
   hero.classList.add('playing')
   const F = (hero.film = {

@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
+import { useAway } from '@/components/useAway'
 import logo from '@/images/logos/dawns.svg'
 import { sections, site } from '@/data/site'
 
@@ -16,6 +17,7 @@ export function Header() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [section, setSection] = useState(null)
+  const [away, comeBack] = useAway()
   // Courses opens from Education, so it counts as part of it.
   const page = pathname.slice(1)
   const current = section ?? (page === 'courses' ? 'education' : page)
@@ -47,7 +49,12 @@ export function Header() {
   }, [open])
 
   return (
-    <header className="fixed inset-x-3 top-3 z-20 rounded-2xl bg-cream min-[760px]:inset-x-[clamp(24px,5vw,80px)] min-[760px]:top-5">
+    <header
+      data-away={(away && !open) || undefined}
+      // Someone moving through the page with the keyboard needs to see where they are.
+      onFocus={(e) => e.target.matches(':focus-visible') && comeBack()}
+      className="bar fixed inset-x-3 top-3 z-20 rounded-2xl bg-cream transition-[translate] duration-300 ease-out data-away:-translate-y-[calc(100%+1.5rem)] motion-reduce:transition-none min-[760px]:inset-x-[clamp(24px,5vw,80px)] min-[760px]:top-5"
+    >
       <div className="flex h-14 items-center justify-between gap-4 pr-2 pl-4">
         <Link
           href="/"
